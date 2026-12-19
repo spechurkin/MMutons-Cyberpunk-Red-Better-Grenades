@@ -1,7 +1,8 @@
 <div class="rollcard mmg-card mmg-throw-card">
     <div class="rollcard-top">
         <div class="cpr-block chat-rollTitle-stat">
-            <div class="text-center text-padding-top text-normal text-semi">{{actorName}} {{verb}} {{grenadeName}}!</div>
+            <div class="text-center text-padding-top text-normal text-semi">{{actorName}} {{verb}} {{grenadeName}}!
+            </div>
             <div class="rollcard-subtitle">
                 <div class="rollcard-subtitle-center text-small">{{typeLabel}}</div>
             </div>
@@ -14,9 +15,10 @@
             </div>
             <div class="grenade-actions">
                 {{#each buttons}}
-                <button type="button" class="grenade-action-button {{cls}} {{#if gmOnly}}mmg-gm-only{{/if}}" data-mmg-action="{{action}}" title="{{title}}">
-                    <i class="{{icon}}"></i><span class="mmg-label">{{label}}</span>
-                </button>
+                    <button type="button" class="grenade-action-button {{cls}} {{#if gmOnly}}mmg-gm-only{{/if}}"
+                            data-mmg-action="{{action}}" title="{{title}}">
+                        <i class="{{icon}}"></i><span class="mmg-label">{{label}}</span>
+                    </button>
                 {{/each}}
             </div>
             <div class="grenade-dv-section">
@@ -25,8 +27,14 @@
                 </button>
                 <div class="grenade-dv-table mmg-hide">
                     <table class="grenade-dv-inner-table">
-                        <thead><tr>{{#each dvColumns}}<th>{{range}}</th>{{/each}}</tr></thead>
-                        <tbody><tr>{{#each dvColumns}}<td>{{dv}}</td>{{/each}}</tr></tbody>
+                        <thead>
+                        <tr>{{#each dvColumns}}
+                            <th>{{range}}</th>{{/each}}</tr>
+                        </thead>
+                        <tbody>
+                        <tr>{{#each dvColumns}}
+                            <td>{{dv}}</td>{{/each}}</tr>
+                        </tbody>
                     </table>
                 </div>
             </div>

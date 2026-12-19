@@ -1,233 +1,541 @@
 :root {
-  --mmg-pc: #0b57d0;
-  --mmg-npc: var(--cpr-color-red, #b90202);
-}
-html[data-cpr-theme="darkmode"] {
-  --mmg-pc: #6ab7ff;
-  --mmg-npc: #ff6b6b;
+    --mmg-pc: #0b57d0;
+    --mmg-npc: var(--cpr-color-red, #b90202);
 }
 
-.mmg-hide { display: none !important; }
+html[data-cpr-theme="darkmode"] {
+    --mmg-pc: #6ab7ff;
+    --mmg-npc: #ff6b6b;
+}
+
+.mmg-hide {
+    display: none !important;
+}
 
 .grenade-throw-button {
-  color: #c62828;
-  cursor: pointer;
-  font-size: 14px;
-  padding: 2px 5px;
-  transition: all 0.2s ease;
+    color: #c62828;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 5px;
+    transition: all 0.2s ease;
 }
-.grenade-throw-button:hover {
-  color: #e53535;
-  text-shadow: 0 0 5px rgba(198, 40, 40, 0.8);
-  transform: scale(1.1);
-}
-.grenade-throw-button.mmg-launcher-button { margin-left: 4px; }
-.grenade-throw-button.mmg-mook-button { margin-left: 2px; }
 
-.mmg-card .grenade-card-body { gap: 5px; }
+.grenade-throw-button:hover {
+    color: #e53535;
+    text-shadow: 0 0 5px rgba(198, 40, 40, 0.8);
+    transform: scale(1.1);
+}
+
+.grenade-throw-button.mmg-launcher-button {
+    margin-left: 4px;
+}
+
+.grenade-throw-button.mmg-mook-button {
+    margin-left: 2px;
+}
+
+.mmg-card .grenade-card-body {
+    gap: 5px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.mmg-card .chat-rollTitle-stat {
+    padding: 6px 10px;
+    overflow-wrap: anywhere;
+}
+
+.mmg-card .chat-rollTitle-stat .text-padding-top {
+    padding-top: 0;
+}
 
 .mmg-card .grenade-card-header-row {
-  display: flex;
-  justify-content: center;
-  padding: 2px 0 4px;
+    display: flex;
+    justify-content: center;
+    padding: 2px 0 4px;
 }
 
 .mmg-card .grenade-card-img {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
 }
 
 .mmg-card .grenade-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 2px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 2px 0;
 }
 
 .mmg-card .grenade-action-button {
-  flex: 1;
-  padding: 6px 4px;
-  background-color: var(--cpr-background-chat-card-block-before);
-  color: var(--cpr-text-chat-normal);
-  border: 1px solid var(--cpr-background-chat-border);
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: bold;
-  transition: filter 0.15s ease;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
+    flex: 1 1 6rem;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 3.5rem;
+    padding: 6px 4px;
+    background-color: var(--cpr-background-chat-card-block-before);
+    color: var(--cpr-text-chat-normal);
+    border: 1px solid var(--cpr-background-chat-border);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: filter 0.15s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
 }
-.mmg-card .grenade-action-button:hover:not(:disabled) { filter: brightness(1.3); }
-.mmg-card .grenade-action-button:active:not(:disabled) { filter: brightness(0.85); }
-.mmg-card .grenade-action-button:disabled,
-.mmg-card .grenade-action-button.disabled { opacity: 0.45; cursor: not-allowed; }
-.mmg-card .grenade-action-button.mmg-busy { opacity: 0.7; cursor: progress; }
-.mmg-card .grenade-action-button i { font-size: 17px; }
 
-.mmg-card .template-button { background-color: var(--cpr-background-chat-card-block); }
+.mmg-card .grenade-action-button:hover:not(:disabled) {
+    filter: brightness(1.3);
+}
+
+.mmg-card .grenade-action-button:active:not(:disabled) {
+    filter: brightness(0.85);
+}
+
+.mmg-card .grenade-action-button:disabled,
+.mmg-card .grenade-action-button.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mmg-card .grenade-action-button.mmg-busy {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.mmg-card .grenade-action-button i {
+    font-size: 17px;
+}
+
+.mmg-card .template-button {
+    background-color: var(--cpr-background-chat-card-block);
+}
+
 .mmg-card .damage-button,
 .mmg-card .macro-button,
-.mmg-card .smoke-button { background-color: var(--cpr-color-red); }
+.mmg-card .smoke-button {
+    background-color: var(--cpr-color-red);
+}
 
 .mmg-card .grenade-dv-toggle {
-  background: none;
-  border: 1px solid var(--cpr-background-chat-border);
-  color: var(--cpr-text-chat-normal);
-  padding: 2px 8px;
-  cursor: pointer;
-  font-size: 10px;
-  width: 100%;
-  margin: 3px 0;
-  opacity: 0.6;
+    background: none;
+    border: 1px solid var(--cpr-background-chat-border);
+    color: var(--cpr-text-chat-normal);
+    padding: 2px 8px;
+    cursor: pointer;
+    font-size: 10px;
+    width: 100%;
+    height: auto;
+    margin: 3px 0;
+    opacity: 0.6;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
-.mmg-card .grenade-dv-toggle:hover { opacity: 1; }
+
+.mmg-card .grenade-dv-table {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.mmg-card .grenade-dv-toggle:hover {
+    opacity: 1;
+}
 
 .mmg-card .grenade-dv-inner-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 10px;
-  margin-top: 3px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin-top: 3px;
 }
+
 .mmg-card .grenade-dv-inner-table th,
 .mmg-card .grenade-dv-inner-table td {
-  border: 1px solid var(--cpr-background-chat-border);
-  padding: 2px 3px;
-  text-align: center;
-  color: var(--cpr-text-chat-normal);
+    border: 1px solid var(--cpr-background-chat-border);
+    padding: 2px 3px;
+    text-align: center;
+    color: var(--cpr-text-chat-normal);
 }
-.mmg-card .grenade-dv-inner-table th { background-color: var(--cpr-background-chat-card-block); }
-.mmg-card .grenade-dv-inner-table td { background-color: var(--cpr-background-chat-card-block-before); }
+
+.mmg-card .grenade-dv-inner-table th {
+    background-color: var(--cpr-background-chat-card-block);
+}
+
+.mmg-card .grenade-dv-inner-table td {
+    background-color: var(--cpr-background-chat-card-block-before);
+}
 
 .mmg-card .grenade-stats {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  margin-top: 2px;
-  padding-top: 5px;
-  border-top: 1px solid var(--cpr-background-chat-border);
-  color: var(--cpr-text-chat-normal);
-  opacity: 0.7;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 2px;
+    padding: 8px 0 2px;
+    border-top: 1px solid var(--cpr-background-chat-border);
+    color: var(--cpr-text-chat-normal);
+    opacity: 0.7;
 }
-.mmg-card .grenade-stats span { flex: 1; text-align: center; }
-.mmg-card .grenade-stats strong { color: var(--cpr-text-chat-normal); }
 
-.mmg-card .grenade-gm-card-block { clip-path: none; }
-.mmg-card .grenade-gm-card-block::before { clip-path: none; }
+.mmg-card .grenade-stats span {
+    flex: 1 1 4rem;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.mmg-card .grenade-stats strong {
+    color: var(--cpr-text-chat-normal);
+}
+
+.mmg-card .grenade-gm-card-block {
+    clip-path: none;
+    padding: 6px;
+}
+
+.mmg-card .grenade-gm-card-block::before {
+    clip-path: none;
+}
+
 .mmg-card .grenade-gm-card-stats {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-  padding: 4px 6px;
-  background-color: var(--cpr-background-chat-card-block-before);
-  color: var(--cpr-text-chat-normal);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 4px 6px;
+    background-color: var(--cpr-background-chat-card-block-before);
+    color: var(--cpr-text-chat-normal);
 }
-.mmg-card .grenade-gm-card-stats strong { color: var(--cpr-text-chat-normal); }
+
+.mmg-card .grenade-gm-card-stats span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.mmg-card .grenade-gm-card-stats strong {
+    color: var(--cpr-text-chat-normal);
+}
+
 .mmg-card .grenade-apply-btn {
-  flex: none;
-  flex-direction: row;
-  align-self: center;
-  width: auto;
-  padding: 5px 14px;
-  font-size: 11px;
-  gap: 6px;
+    flex: none;
+    flex-direction: row;
+    align-self: center;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 5px 14px;
+    font-size: 11px;
+    gap: 6px;
 }
-.mmg-card .grenade-apply-btn i { font-size: 13px; }
+
+.mmg-card .grenade-apply-btn i {
+    font-size: 13px;
+}
 
 .mmg-card .grenade-result-text {
-  padding: 0.5rem 0.25rem 0.25rem 0.5rem;
-  line-height: 1.5;
-  color: var(--cpr-text-chat-normal);
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  overflow-wrap: break-word;
-  text-align: center;
+    padding: 0.75rem;
+    line-height: 1.5;
+    color: var(--cpr-text-chat-normal);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    text-align: center;
 }
-.mmg-card .mmg-summary { text-align: left; padding-top: 0.25rem; }
-.mmg-card .mmg-summary-row { padding: 2px 0; }
-.mmg-card .mmg-summary-row + .mmg-summary-row { border-top: 1px solid var(--cpr-background-chat-border); }
-.mmg-card .mmg-summary-line { display: flex; justify-content: space-between; gap: 0.5rem; }
-.mmg-card .mmg-summary-row > .text-small { padding-left: 0.5rem; }
-.mmg-card .mmg-pc { color: var(--mmg-pc); }
-.mmg-card .mmg-npc { color: var(--mmg-npc); }
 
-.mmg-card .mmg-die { margin: 2px; }
+.mmg-card .mmg-summary {
+    text-align: left;
+    padding-top: 0.25rem;
+}
 
-.mmg-resistance-app .window-content { padding: 0; }
-.mmg-resistance .dialog-header { gap: 2px; padding-bottom: 0.313rem; }
-.mmg-resistance .mmg-legend { display: flex; justify-content: center; gap: 1rem; margin-top: 2px; }
-.mmg-resistance .mmg-pc { color: var(--mmg-pc); }
-.mmg-resistance .mmg-npc { color: var(--mmg-npc); }
+.mmg-card .mmg-summary-row {
+    padding: 2px 0;
+}
 
-.mmg-resistance .mmg-target-list { width: 100%; max-height: 55vh; }
+.mmg-card .mmg-summary-row + .mmg-summary-row {
+    border-top: 1px solid var(--cpr-background-chat-border);
+}
+
+.mmg-card .mmg-summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.mmg-card .mmg-summary-row > .text-small {
+    padding-left: 0.5rem;
+}
+
+.mmg-card .mmg-pc {
+    color: var(--mmg-pc);
+}
+
+.mmg-card .mmg-npc {
+    color: var(--mmg-npc);
+}
+
+.mmg-card .mmg-die {
+    margin: 2px;
+}
+
+.mmg-resistance-app .window-content {
+    padding: 0;
+}
+
+.mmg-resistance .dialog-header {
+    gap: 2px;
+    padding-bottom: 0.313rem;
+}
+
+.mmg-resistance .mmg-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2px;
+}
+
+.mmg-resistance .mmg-pc {
+    color: var(--mmg-pc);
+}
+
+.mmg-resistance .mmg-npc {
+    color: var(--mmg-npc);
+}
+
+.mmg-resistance .mmg-target-list {
+    width: 100%;
+    max-height: 55vh;
+}
+
 .mmg-resistance .mmg-target-row {
-  display: grid;
-  grid-template-columns: 2rem 1fr 3rem 4rem 4rem 4rem;
-  align-items: center;
-  gap: 0.313rem;
-  padding: 0.188rem 0.313rem;
+    display: grid;
+    grid-template-columns: 2rem 1fr 3rem 4rem 4rem 4rem;
+    align-items: center;
+    gap: 0.313rem;
+    padding: 0.188rem 0.313rem;
 }
-.mmg-resistance .mmg-target-head { font-weight: 600; }
-.mmg-resistance .mmg-target-row .dialog-item-detail { text-align: center; }
-.mmg-resistance .mmg-target-img { width: 2rem; height: 2rem; object-fit: contain; }
-.mmg-resistance .mmg-sheet-link { cursor: pointer; }
-.mmg-resistance .mmg-sheet-link:hover { text-decoration: underline; }
-.mmg-resistance .mmg-target-note { opacity: 0.8; }
-.mmg-resistance .mmg-target-roll { display: flex; align-items: center; justify-content: center; gap: 0.313rem; }
-.mmg-resistance .mmg-roll-one { cursor: pointer; font-size: 1.1rem; }
-.mmg-resistance .mmg-roll-result { min-width: 1.5rem; }
-.mmg-resistance input.mmg-decision { margin: 0; }
-.mmg-resistance .mmg-target-row.mmg-undecided { box-shadow: inset 0.25rem 0 0 #ffb300; }
-.mmg-resistance .dialog-footer { gap: 0.313rem; }
-.mmg-resistance .dialog-footer + .dialog-footer { padding-top: 0; }
+
+.mmg-resistance .mmg-target-head {
+    font-weight: 600;
+}
+
+.mmg-resistance .mmg-target-row .dialog-item-detail {
+    text-align: center;
+}
+
+.mmg-resistance .mmg-target-img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+}
+
+.mmg-resistance .mmg-sheet-link {
+    cursor: pointer;
+}
+
+.mmg-resistance .mmg-sheet-link:hover {
+    text-decoration: underline;
+}
+
+.mmg-resistance .mmg-target-note {
+    opacity: 0.8;
+}
+
+.mmg-resistance .mmg-target-roll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.313rem;
+}
+
+.mmg-resistance .mmg-roll-one {
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.mmg-resistance .mmg-roll-result {
+    min-width: 1.5rem;
+}
+
+.mmg-resistance input.mmg-decision {
+    margin: 0;
+}
+
+.mmg-resistance .mmg-target-row.mmg-undecided {
+    box-shadow: inset 0.25rem 0 0 #ffb300;
+}
+
+.mmg-resistance .dialog-footer {
+    gap: 0.313rem;
+}
+
+.mmg-resistance .dialog-footer + .dialog-footer {
+    padding-top: 0;
+}
 
 .mmg-app.default-grenade-config .window-content,
-.mmg-app.special-grenade-config .window-content { padding: 0; }
+.mmg-app.special-grenade-config .window-content {
+    padding: 0;
+}
 
-.mmg-config { padding-bottom: 0.313rem; }
-.mmg-config .mmg-config-tabs { padding-top: 0.313rem; padding-right: 0.313rem; }
-.mmg-config .mmg-config-tabs .tab-label { height: 1.25rem; min-width: 0; align-items: center; padding-left: 1.6rem; padding-right: 0.4rem; white-space: nowrap; }
+.mmg-config {
+    padding-bottom: 0.313rem;
+}
+
+.mmg-config .mmg-config-tabs {
+    padding-top: 0.313rem;
+    padding-right: 0.313rem;
+}
+
+.mmg-config .mmg-config-tabs .tab-label {
+    height: 1.25rem;
+    min-width: 0;
+    align-items: center;
+    padding-left: 1.6rem;
+    padding-right: 0.4rem;
+    white-space: nowrap;
+}
+
 .mmg-config .mmg-config-content {
-  border: 0.313rem solid var(--cpr-background-border);
-  padding: 0.313rem;
+    border: 0.313rem solid var(--cpr-background-border);
+    padding: 0.313rem;
 }
-.mmg-config .dialog-list { width: 100%; }
-.mmg-config .dialog-item { align-items: center; min-height: 1.75rem; }
-.mmg-config .dialog-item-name { flex: 0 0 40%; }
-.mmg-config .dialog-item-input { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 0.25rem; }
-.mmg-config .mmg-file-input input[type="text"] { flex: 1; }
-.mmg-config .mmg-file-input .file-picker { flex: 0 0 1.75rem; width: 1.75rem; height: 1.6rem; padding: 0; }
-.mmg-config input[type="number"] { width: 4.5rem; flex: 0 0 4.5rem; text-align: center; }
-.mmg-config input[type="color"] { width: 3rem; height: 1.4rem; padding: 0; border: none; background: none; cursor: pointer; }
-.mmg-config .dialog-item-name:only-child { flex: 1; }
-.mmg-config .dialog-footer button { line-height: 1.75rem; }
 
-.mmg-config.special-grenade-config-form .dialog-grid + .dialog-grid { padding-top: 0; }
-.mmg-config .grenade-list { max-height: 60vh; }
-.mmg-config .mmg-list-header .dialog-item-name { flex: 1; }
-.mmg-config .add-grenade-btn { color: var(--cpr-text-header); cursor: pointer; }
-.mmg-config .grenade-entry { display: block; padding: 0.25rem 0.313rem; }
-.mmg-config .mmg-entry-row { align-items: center; gap: 0.5rem; }
-.mmg-config .mmg-entry-row > * { flex: 0 0 auto; }
-.mmg-config .mmg-entry-row .grenade-name { flex: 1 1 8rem; }
-.mmg-config .mmg-entry-option { display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
-.mmg-config .mmg-entry-option input[type="number"] { width: 3.5rem; flex-basis: 3.5rem; }
-.mmg-config .mmg-entry-icon { cursor: pointer; font-size: 1rem; }
-.mmg-config .delete-grenade-btn { color: var(--cpr-text-icon-highlight); }
-.mmg-config .grenade-code-section { padding-top: 0.313rem; }
-.mmg-config .grenade-code {
-  width: 100%;
-  min-height: 8rem;
-  resize: vertical;
-  font-family: Consolas, Monaco, monospace;
-  font-size: 0.8rem;
-  color: var(--cpr-text-foundry-input);
-  background: var(--cpr-background-foundry-input);
-  border: 0.063rem solid var(--cpr-background-border);
+.mmg-config .dialog-list {
+    width: 100%;
 }
-.mmg-config .mmg-code-help { padding-top: 0.188rem; }
+
+.mmg-config .dialog-item {
+    align-items: center;
+    min-height: 1.75rem;
+}
+
+.mmg-config .dialog-item-name {
+    flex: 0 0 40%;
+}
+
+.mmg-config .dialog-item-input {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.mmg-config .mmg-file-input input[type="text"] {
+    flex: 1;
+}
+
+.mmg-config .mmg-file-input .file-picker {
+    flex: 0 0 1.75rem;
+    width: 1.75rem;
+    height: 1.6rem;
+    padding: 0;
+}
+
+.mmg-config input[type="number"] {
+    width: 4.5rem;
+    flex: 0 0 4.5rem;
+    text-align: center;
+}
+
+.mmg-config input[type="color"] {
+    width: 3rem;
+    height: 1.4rem;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.mmg-config .dialog-item-name:only-child {
+    flex: 1;
+}
+
+.mmg-config .dialog-footer button {
+    line-height: 1.75rem;
+}
+
+.mmg-config.special-grenade-config-form .dialog-grid + .dialog-grid {
+    padding-top: 0;
+}
+
+.mmg-config .grenade-list {
+    max-height: 60vh;
+}
+
+.mmg-config .mmg-list-header .dialog-item-name {
+    flex: 1;
+}
+
+.mmg-config .add-grenade-btn {
+    color: var(--cpr-text-header);
+    cursor: pointer;
+}
+
+.mmg-config .grenade-entry {
+    display: block;
+    padding: 0.25rem 0.313rem;
+}
+
+.mmg-config .mmg-entry-row {
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mmg-config .mmg-entry-row > * {
+    flex: 0 0 auto;
+}
+
+.mmg-config .mmg-entry-row .grenade-name {
+    flex: 1 1 8rem;
+}
+
+.mmg-config .mmg-entry-option {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+}
+
+.mmg-config .mmg-entry-option input[type="number"] {
+    width: 3.5rem;
+    flex-basis: 3.5rem;
+}
+
+.mmg-config .mmg-entry-icon {
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.mmg-config .delete-grenade-btn {
+    color: var(--cpr-text-icon-highlight);
+}
+
+.mmg-config .grenade-code-section {
+    padding-top: 0.313rem;
+}
+
+.mmg-config .grenade-code {
+    width: 100%;
+    min-height: 8rem;
+    resize: vertical;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.8rem;
+    color: var(--cpr-text-foundry-input);
+    background: var(--cpr-background-foundry-input);
+    border: 0.063rem solid var(--cpr-background-border);
+}
+
+.mmg-config .mmg-code-help {
+    padding-top: 0.188rem;
+}

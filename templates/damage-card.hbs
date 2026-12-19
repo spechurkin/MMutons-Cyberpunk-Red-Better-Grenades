@@ -3,7 +3,8 @@
         <div class="cpr-block chat-rollTitle-stat">
             <div class="text-center text-padding-top text-normal text-semi">{{grenadeName}}</div>
             <div class="rollcard-subtitle">
-                <div class="rollcard-subtitle-center text-small">{{subtitle}}{{#if subtitleEm}} <em>({{subtitleEm}})</em>{{/if}}</div>
+                <div class="rollcard-subtitle-center text-small">{{subtitle}}{{#if subtitleEm}}
+                    <em>({{subtitleEm}})</em>{{/if}}</div>
             </div>
         </div>
     </div>
@@ -15,15 +16,19 @@
                     <a><span class="clickable" data-mmg-toggle="grenade-d6-data-details">{{total}}</span></a>
                 </div>
                 <div class="d6-data-div">
-                    {{#if isCritical}}<div class="text-normal text-semi">{{localize "CPR.rolls.criticalDamage"}}: {{bonusDamage}}</div>{{/if}}
+                    {{#if isCritical}}
+                        <div class="text-normal text-semi">{{localize "CPR.rolls.criticalDamage"}}
+                            : {{bonusDamage}}</div>{{/if}}
                     {{#if isResist}}
-                    <div class="text-normal text-semi">Direct damage on resistance fail</div>
+                        <div class="text-normal text-semi">Direct damage on resistance fail</div>
                     {{else}}
-                    <div class="grenade-d6-data-details hide">
-                        <div class="text-normal text-semi text-nowrap">
-                            GM will apply damage to tokens in blast template{{#if ablation}}<br>{{localize "CPR.global.generic.ablation"}}: +{{ablation}}{{/if}}{{#if nonLethal}}<br>Non-lethal{{/if}}
+                        <div class="grenade-d6-data-details hide">
+                            <div class="text-normal text-semi grenade-result-text">
+                                GM will apply damage to tokens in blast template{{#if ablation}}
+                                <br>{{localize "CPR.global.generic.ablation"}}: +{{ablation}}{{/if}}{{#if nonLethal}}
+                                <br>Non-lethal{{/if}}
+                            </div>
                         </div>
-                    </div>
                     {{/if}}
                 </div>
             </div>

@@ -19,32 +19,40 @@
                 <div class="dialog-item-detail">{{localize "CPR.rolls.failed"}}</div>
             </li>
             {{#each targets}}
-            <li class="dialog-item flexrow mmg-target-row" data-token-id="{{tokenId}}">
-                <img class="mmg-target-img" src="{{img}}" alt="">
-                <div class="dialog-item-name">
-                    <a class="mmg-sheet-link text-semi {{#if isPC}}mmg-pc{{else}}mmg-npc{{/if}}" data-token-id="{{tokenId}}" data-tooltip="Open {{name}}'s sheet">
-                        <i class="fas {{#if isPC}}fa-user{{else}}fa-user-secret{{/if}}"></i> {{name}}
-                    </a>
-                    {{#if note}}<div class="text-small mmg-target-note">{{note}}</div>{{/if}}
-                </div>
-                <div class="dialog-item-detail" data-tooltip="{{baseLabel}}">+{{base}}</div>
-                <div class="dialog-item-detail mmg-target-roll">
-                    <a class="mmg-roll-one" data-tooltip="Roll {{baseLabel}} + 1d10"><i class="fas fa-dice"></i></a>
-                    <span class="mmg-roll-result text-semi"></span>
-                </div>
-                <div class="dialog-item-detail"><input type="checkbox" class="mmg-decision" value="pass" {{#if (eq preset "pass")}}checked{{/if}}></div>
-                <div class="dialog-item-detail"><input type="checkbox" class="mmg-decision" value="fail" {{#if (eq preset "fail")}}checked{{/if}}></div>
-            </li>
+                <li class="dialog-item flexrow mmg-target-row" data-token-id="{{tokenId}}">
+                    <img class="mmg-target-img" src="{{img}}" alt="">
+                    <div class="dialog-item-name">
+                        <a class="mmg-sheet-link text-semi {{#if isPC}}mmg-pc{{else}}mmg-npc{{/if}}"
+                           data-token-id="{{tokenId}}" data-tooltip="Open {{name}}'s sheet">
+                            <i class="fas {{#if isPC}}fa-user{{else}}fa-user-secret{{/if}}"></i> {{name}}
+                        </a>
+                        {{#if note}}
+                            <div class="text-small mmg-target-note">{{note}}</div>{{/if}}
+                    </div>
+                    <div class="dialog-item-detail" data-tooltip="{{baseLabel}}">+{{base}}</div>
+                    <div class="dialog-item-detail mmg-target-roll">
+                        <a class="mmg-roll-one" data-tooltip="Roll {{baseLabel}} + 1d10"><i class="fas fa-dice"></i></a>
+                        <span class="mmg-roll-result text-semi"></span>
+                    </div>
+                    <div class="dialog-item-detail"><input type="checkbox" class="mmg-decision" value="pass"
+                                                           {{#if (eq preset "pass")}}checked{{/if}}></div>
+                    <div class="dialog-item-detail"><input type="checkbox" class="mmg-decision" value="fail"
+                                                           {{#if (eq preset "fail")}}checked{{/if}}></div>
+                </li>
             {{/each}}
         </ol>
     </div>
     <div class="dialog-footer flexrow">
         <button type="button" class="cpr-dialog-button mmg-roll-all"><i class="fas fa-dice"></i> Roll All</button>
-        <button type="button" class="cpr-dialog-button mmg-mark-all" data-mark="pass"><i class="fas fa-check"></i> All: {{localize "CPR.rolls.success"}}</button>
-        <button type="button" class="cpr-dialog-button mmg-mark-all" data-mark="fail"><i class="fas fa-xmark"></i> All: {{localize "CPR.rolls.failed"}}</button>
+        <button type="button" class="cpr-dialog-button mmg-mark-all" data-mark="pass"><i class="fas fa-check"></i>
+            All: {{localize "CPR.rolls.success"}}</button>
+        <button type="button" class="cpr-dialog-button mmg-mark-all" data-mark="fail"><i class="fas fa-xmark"></i>
+            All: {{localize "CPR.rolls.failed"}}</button>
     </div>
     <div class="dialog-footer flexrow">
-        <button type="button" class="cpr-dialog-button mmg-apply"><i class="fas fa-check"></i> {{localize "CPR.dialog.common.confirm"}}</button>
-        <button type="button" class="cpr-dialog-button mmg-cancel"><i class="fas fa-xmark"></i> {{localize "CPR.dialog.common.cancel"}}</button>
+        <button type="button" class="cpr-dialog-button mmg-apply"><i class="fas fa-check"></i> {{localize
+                "CPR.dialog.common.confirm"}}</button>
+        <button type="button" class="cpr-dialog-button mmg-cancel"><i class="fas fa-xmark"></i> {{localize
+                "CPR.dialog.common.cancel"}}</button>
     </div>
 </form>
