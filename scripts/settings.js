@@ -1,10 +1,16 @@
 import {
-    MODULE_ID, GRENADE_TYPES, DEFAULT_EFFECTS, DEFAULT_SPECIAL_CONFIGS, JB2A_PATHS,
-    LEGACY_RAVE_CODE, RAVE_CODE, NUMBER_EFFECT_KEYS
+    DEFAULT_EFFECTS,
+    DEFAULT_SPECIAL_CONFIGS,
+    GRENADE_TYPES,
+    JB2A_PATHS,
+    LEGACY_RAVE_CODE,
+    MODULE_ID,
+    NUMBER_EFFECT_KEYS,
+    RAVE_CODE
 } from "./constants.js";
-import { DefaultGrenadeConfigApplication } from "./apps/default-config.js";
-import { SpecialGrenadeCodeApplication } from "./apps/special-code.js";
-import { log } from "./utils.js";
+import {DefaultGrenadeConfigApplication} from "./apps/default-config.js";
+import {SpecialGrenadeCodeApplication} from "./apps/special-code.js";
+import {log} from "./utils.js";
 
 const SETTINGS_VERSION = 2;
 
@@ -16,11 +22,11 @@ export function defaultColors() {
 }
 
 export function getColors() {
-    return { ...defaultColors(), ...(getSetting("templateColors") ?? {}) };
+    return {...defaultColors(), ...(getSetting("templateColors") ?? {})};
 }
 
 export function getEffects() {
-    return { ...DEFAULT_EFFECTS, ...(getSetting("effects") ?? {}) };
+    return {...DEFAULT_EFFECTS, ...(getSetting("effects") ?? {})};
 }
 
 export function getSpecialConfigs() {
@@ -47,19 +53,18 @@ export function registerSettings() {
     });
 
     const visible = [
-        ["autoDeleteEmpty", "Auto-Delete Empty Grenades", "Automatically remove grenade items when quantity reaches 0", true],
         ["enableSequencerEffects", "Enable Sequencer Effects", "Play visual and audio effects when grenades explode (requires Sequencer module)", true],
         ["rollThrowCheck", "Roll Throw Check", "After the blast template is placed, roll the thrower's Athletics (or the launcher's skill) against the range DV and post HIT or MISS.", true]
     ];
     for (const [key, name, hint, def] of visible) {
-        game.settings.register(MODULE_ID, key, { name, hint, scope: "world", config: true, type: Boolean, default: def });
+        game.settings.register(MODULE_ID, key, {name, hint, scope: "world", config: true, type: Boolean, default: def});
     }
 
     game.settings.register(MODULE_ID, "templateColors", {
         scope: "world", config: false, type: Object, default: defaultColors()
     });
     game.settings.register(MODULE_ID, "effects", {
-        scope: "world", config: false, type: Object, default: { ...DEFAULT_EFFECTS }
+        scope: "world", config: false, type: Object, default: {...DEFAULT_EFFECTS}
     });
     game.settings.register(MODULE_ID, "specialGrenadeConfigs", {
         name: "Special Grenade Configurations",
@@ -97,7 +102,10 @@ export async function migrateSettings() {
     let foundColors = false;
     for (const [legacyKey, type] of Object.entries(LEGACY_COLOR_KEYS)) {
         const v = readLegacySetting(legacyKey);
-        if (typeof v === "string" && v) { colors[type] = v; foundColors = true; }
+        if (typeof v === "string" && v) {
+            colors[type] = v;
+            foundColors = true;
+        }
     }
 
     const effects = getEffects();
@@ -131,7 +139,10 @@ export async function autoDetectJB2A() {
     const effects = getEffects();
     let changed = false;
     for (const [key, path] of Object.entries(JB2A_PATHS[source])) {
-        if (!effects[key]) { effects[key] = path; changed = true; }
+        if (!effects[key]) {
+            effects[key] = path;
+            changed = true;
+        }
     }
     if (changed) await setSetting("effects", effects);
 }

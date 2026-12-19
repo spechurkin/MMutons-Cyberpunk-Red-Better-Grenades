@@ -1,5 +1,5 @@
-import { throwGrenade, fireFromLauncher, isLauncher } from "./throw.js";
-import { esc } from "./utils.js";
+import {fireFromLauncher, isLauncher, throwGrenade} from "./throw.js";
+import {esc} from "./utils.js";
 
 function makeButton(itemId, title, onClick, extraClass = "") {
     const button = $(`<a class="item-action grenade-throw-button ${extraClass}" data-item-id="${esc(itemId)}" title="${esc(title)}"><i class="fas fa-bomb"></i></a>`);
@@ -49,6 +49,8 @@ function addMookButtons(app, html) {
 
 export function onRenderActorSheet(app, html) {
     if (!app.actor?.isOwner) return;
+    // ApplicationV2 render hooks supply an HTMLElement instead of jQuery.
+    if (!html?.jquery) html = $(html);
     if (html.find(".mook-special-list").length) addMookButtons(app, html);
     else if (html.find('.tab[data-tab="gear"]').length) addGearButtons(app, html);
     addLauncherButtons(app, html);

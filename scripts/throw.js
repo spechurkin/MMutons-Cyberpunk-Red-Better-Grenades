@@ -1,6 +1,6 @@
-import { MODULE_ID, GRENADE_TYPES, TEMPLATES, normalizeType, dvTableColumns, maxRange } from "./constants.js";
-import { typeLabel, skillLabel, dvTableLabel } from "./utils.js";
-import { getSetting, getColors, getSpecialConfigs } from "./settings.js";
+import {dvTableColumns, GRENADE_TYPES, maxRange, MODULE_ID, normalizeType, TEMPLATES} from "./constants.js";
+import {dvTableLabel, skillLabel, typeLabel} from "./utils.js";
+import {getColors, getSpecialConfigs} from "./settings.js";
 
 const LAUNCHER_TYPES = new Set(["grenadeLauncher", "rocketLauncher"]);
 export const isLauncher = (item) => item?.type === "weapon" && LAUNCHER_TYPES.has(item.system.weaponType);
@@ -22,11 +22,7 @@ export async function throwGrenade(actor, itemId) {
     if (quantity <= 0) return ui.notifications.warn(`No ${grenade.name} remaining`);
 
     const cardData = grenade.toObject();
-    if (quantity - 1 <= 0 && getSetting("autoDeleteEmpty")) {
-        await actor.deleteEmbeddedDocuments("Item", [grenade.id]);
-    } else {
-        await grenade.update({ "system.amount": quantity - 1 });
-    }
+    await grenade.update({"system.amount": quantity - 1});
     return createThrowCard(actor, cardData);
 }
 
@@ -43,7 +39,7 @@ export async function fireFromLauncher(actor, weaponId) {
         .find((i) => i?.type === "ammo" && (i.system.variety === "grenade" || i.system.variety === "rocket"));
     if (!ammo) return ui.notifications.warn(`No ammo loaded in ${weapon.name}`);
 
-    await weapon.update({ "system.magazine.value": loaded - 1 });
+    await weapon.update({"system.magazine.value": loaded - 1});
     return createThrowCard(actor, ammo.toObject(), weapon);
 }
 
@@ -59,25 +55,72 @@ export async function createThrowCard(actor, item, weapon = null) {
     const color = special?.color || getColors()[variety] || cfg.color;
     const token = actor.token?.object ?? actor.getActiveTokens?.()[0] ?? null;
 
-    const buttons = [{ action: "place-template", icon: "fas fa-crosshairs", label: "Place Template (5x5)", cls: "template-button", title: "Place the blast template, then roll the throw" }];
+    const buttons = [{
+        action: "place-template",
+        icon: "fas fa-crosshairs",
+        label: "Place Template (5x5)",
+        cls: "template-button",
+        title: "Place the blast template, then roll the throw"
+    }];
     switch (cfg.mode) {
         case "damage":
-            buttons.push({ action: "roll-damage", icon: "fas fa-droplet red-fg", label: `Roll Damage (${damage})`, cls: "damage-button" });
+            buttons.push({
+                action: "roll-damage",
+                icon: "fas fa-droplet red-fg",
+                label: `Roll Damage (${damage})`,
+                cls: "damage-button"
+            });
             break;
         case "ablate":
-            buttons.push({ action: "announce-effect", icon: "fas fa-droplet red-fg", label: "Apply Ablation", cls: "damage-button" });
+            buttons.push({
+                action: "announce-effect",
+                icon: "fas fa-droplet red-fg",
+                label: "Apply Ablation",
+                cls: "damage-button"
+            });
             break;
         case "resist":
-            if (damage) buttons.push({ action: "roll-damage", icon: "fas fa-droplet red-fg", label: `Roll Damage (${damage})`, cls: "damage-button" });
-            else buttons.push({ action: "announce-effect", icon: "fas fa-droplet red-fg", label: "Apply Effect (Resistance Check)", cls: "damage-button" });
+            if (damage) buttons.push({
+                action: "roll-damage",
+                icon: "fas fa-droplet red-fg",
+                label: `Roll Damage (${damage})`,
+                cls: "damage-button"
+            });
+            else buttons.push({
+                action: "announce-effect",
+                icon: "fas fa-droplet red-fg",
+                label: "Apply Effect (Resistance Check)",
+                cls: "damage-button"
+            });
             break;
         case "smoke":
-            buttons.push({ action: "activate-smoke", icon: "fas fa-cloud", label: "Activate Smoke", cls: "smoke-button" });
-            buttons.push({ action: "clear-effects", icon: "fas fa-wind", label: "Clear Smoke", cls: "template-button mmg-when-active" });
+            buttons.push({
+                action: "activate-smoke",
+                icon: "fas fa-cloud",
+                label: "Activate Smoke",
+                cls: "smoke-button"
+            });
+            buttons.push({
+                action: "clear-effects",
+                icon: "fas fa-wind",
+                label: "Clear Smoke",
+                cls: "template-button mmg-when-active"
+            });
             break;
         case "special":
-            buttons.push({ action: "activate-special", icon: "fas fa-bolt", label: "Activate Special Effect", cls: "macro-button" });
-            buttons.push({ action: "clear-effects", icon: "fas fa-eraser", label: "Clear Effect", cls: "template-button mmg-when-active", gmOnly: true });
+            buttons.push({
+                action: "activate-special",
+                icon: "fas fa-bolt",
+                label: "Activate Special Effect",
+                cls: "macro-button"
+            });
+            buttons.push({
+                action: "clear-effects",
+                icon: "fas fa-eraser",
+                label: "Clear Effect",
+                cls: "template-button mmg-when-active",
+                gmOnly: true
+            });
             break;
     }
 
@@ -95,7 +138,7 @@ export async function createThrowCard(actor, item, weapon = null) {
     });
 
     return ChatMessage.create({
-        speaker: ChatMessage.getSpeaker({ actor, token: token?.document }),
+        speaker: ChatMessage.getSpeaker({actor, token: token?.document}),
         content,
         flags: {
             [MODULE_ID]: {

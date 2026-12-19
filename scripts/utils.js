@@ -1,4 +1,4 @@
-import { MODULE_ID, SYSTEM_ID, GRENADE_TYPES, TYPE_I18N, SKILL_I18N, DV_TABLES } from "./constants.js";
+import {DV_TABLES, GRENADE_TYPES, MODULE_ID, SKILL_I18N, SYSTEM_ID, TYPE_I18N} from "./constants.js";
 
 export const esc = (value) => Handlebars.escapeExpression(value ?? "");
 
@@ -19,7 +19,7 @@ export function getFlags(message) {
     return message?.flags?.[MODULE_ID] ?? {};
 }
 
-export function simpleCard({ title, subtitle = "", body = "", classes = "" }) {
+export function simpleCard({title, subtitle = "", body = "", classes = ""}) {
     return `
         <div class="rollcard mmg-card ${classes}">
             <div class="rollcard-top">
@@ -34,7 +34,7 @@ export function simpleCard({ title, subtitle = "", body = "", classes = "" }) {
 
 export async function postCard(cardData, messageData = {}) {
     return ChatMessage.create({
-        speaker: { alias: "Grenade System" },
+        speaker: {alias: "Grenade System"},
         ...messageData,
         content: simpleCard(cardData)
     });
@@ -96,7 +96,7 @@ export async function fileExists(path) {
     }
     let ok = false;
     try {
-        const res = await fetch(path, { method: "HEAD" });
+        const res = await fetch(path, {method: "HEAD"});
         ok = res.ok;
     } catch (e) {
         ok = false;

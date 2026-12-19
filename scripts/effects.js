@@ -1,7 +1,7 @@
-import { MODULE_ID } from "./constants.js";
-import { getEffects, getSetting } from "./settings.js";
-import { templateCenter } from "./targets.js";
-import { warn, esc } from "./utils.js";
+import {MODULE_ID} from "./constants.js";
+import {getEffects, getSetting} from "./settings.js";
+import {templateCenter} from "./targets.js";
+import {esc, warn} from "./utils.js";
 
 const sequencerReady = () => getSetting("enableSequencerEffects") && typeof Sequence !== "undefined";
 
@@ -9,9 +9,19 @@ export async function playDetonation(templates, profile = "explosion") {
     if (!sequencerReady() || profile === "none" || !templates.length) return;
     const fx = getEffects();
     const p = {
-        explosion: { file: fx.explosionAnimation, sound: fx.explosionSound, volume: fx.explosionVolume, scale: fx.explosionScale },
-        emp: { file: fx.empCenterAnimation, sound: fx.empSound, volume: fx.empVolume, scale: fx.empCenterScale },
-        flashbang: { file: fx.flashbangCenterAnimation, sound: fx.flashbangSound, volume: fx.flashbangVolume, scale: fx.flashbangCenterScale }
+        explosion: {
+            file: fx.explosionAnimation,
+            sound: fx.explosionSound,
+            volume: fx.explosionVolume,
+            scale: fx.explosionScale
+        },
+        emp: {file: fx.empCenterAnimation, sound: fx.empSound, volume: fx.empVolume, scale: fx.empCenterScale},
+        flashbang: {
+            file: fx.flashbangCenterAnimation,
+            sound: fx.flashbangSound,
+            volume: fx.flashbangVolume,
+            scale: fx.flashbangCenterScale
+        }
     }[profile] ?? null;
     if (!p) return;
 
@@ -56,9 +66,9 @@ export async function createScaledTile(template, animationFile, scale = 1, optio
         y: center.y - base / 2,
         width: base,
         height: base,
-        texture: { src: animationFile, scaleX: scale, scaleY: scale },
+        texture: {src: animationFile, scaleX: scale, scaleY: scale},
         alpha: options.alpha ?? 0.8,
-        video: { loop: options.loop !== false, autoplay: true, volume: 0 },
+        video: {loop: options.loop !== false, autoplay: true, volume: 0},
         flags: {
             [MODULE_ID]: {
                 isSpecialGrenadeTile: true,
@@ -87,11 +97,11 @@ export async function createSmokeTiles(templates) {
             y: c.y - size / 2,
             width: size,
             height: size,
-            texture: { src: fx.smokeAnimation, scaleX: fx.smokeScale || 1, scaleY: fx.smokeScale || 1 },
+            texture: {src: fx.smokeAnimation, scaleX: fx.smokeScale || 1, scaleY: fx.smokeScale || 1},
             alpha: 0.6,
             elevation: 5,
-            occlusion: { alpha: 1, mode: CONST.TILE_OCCLUSION_MODES.NONE },
-            video: { loop: true, autoplay: true, volume: 0 },
+            occlusion: {alpha: 1, mode: CONST.TILE_OCCLUSION_MODES.NONE},
+            video: {loop: true, autoplay: true, volume: 0},
             flags: {
                 [MODULE_ID]: {
                     isSmokeTile: true,
@@ -126,7 +136,7 @@ export async function setStatus(actor, candidates) {
         const id = CONFIG.statusEffects.some((e) => e.id === candidate) ? candidate : findStatusEffectId(candidate);
         if (!id) continue;
         if (actor.statuses?.has(id)) return id;
-        await actor.toggleStatusEffect(id, { active: true });
+        await actor.toggleStatusEffect(id, {active: true});
         return id;
     }
     warn(`None of these status effects exist: ${candidates.join(", ")}`);
@@ -145,7 +155,7 @@ export async function findItemByName(name) {
 
 export async function applyInjury(actor, injuryName) {
     const statusId = findStatusEffectId(injuryName);
-    if (statusId && !actor.statuses?.has(statusId)) await actor.toggleStatusEffect(statusId, { active: true });
+    if (statusId && !actor.statuses?.has(statusId)) await actor.toggleStatusEffect(statusId, {active: true});
     if (!actor.items.getName(injuryName)) {
         const item = await findItemByName(injuryName);
         if (item) await actor.createEmbeddedDocuments("Item", [item.toObject()]);
@@ -177,13 +187,13 @@ function pickRandom(list, n) {
     return copy.slice(0, n);
 }
 
-export async function applyFailEffect(actor, token, onFail, { damage = 0 } = {}) {
+export async function applyFailEffect(actor, token, onFail, {damage = 0} = {}) {
     switch (onFail) {
         case "damage": {
             if (damage <= 0) return "No damage";
             const before = actor.system.derivedStats?.hp?.value ?? 0;
             const after = Math.max(0, before - damage);
-            await actor.update({ "system.derivedStats.hp.value": after });
+            await actor.update({"system.derivedStats.hp.value": after});
             return `${damage} direct damage (HP ${before} → ${after})`;
         }
         case "unconscious":
@@ -197,9 +207,15 @@ export async function applyFailEffect(actor, token, onFail, { damage = 0 } = {})
             await playTokenEffect(token, "flashbang");
             const parts = [];
             if (hasAntiDazzle(actor)) parts.push("eyes protected (Anti-Dazzle)");
-            else { await applyInjury(actor, "Damaged Eye"); parts.push("Damaged Eye"); }
+            else {
+                await applyInjury(actor, "Damaged Eye");
+                parts.push("Damaged Eye");
+            }
             if (hasLevelDamper(actor)) parts.push("ears protected (Level Damper)");
-            else { await applyInjury(actor, "Damaged Ear"); parts.push("Damaged Ear"); }
+            else {
+                await applyInjury(actor, "Damaged Ear");
+                parts.push("Damaged Ear");
+            }
             return parts.join(", ");
         }
         case "emp": {

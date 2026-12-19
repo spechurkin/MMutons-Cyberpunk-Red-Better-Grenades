@@ -1,13 +1,13 @@
-import { GRENADE_TYPES } from "./constants.js";
-import { getFlags } from "./utils.js";
-import { placeTemplateForMessage } from "./placement.js";
-import { rollDamage, announceEffect, applyDamageFromMessage, applyAcid } from "./damage.js";
-import { resolveResistance } from "./resistance.js";
-import { runAsGM } from "./socket.js";
+import {GRENADE_TYPES} from "./constants.js";
+import {getFlags} from "./utils.js";
+import {placeTemplateForMessage} from "./placement.js";
+import {announceEffect, applyAcid, applyDamageFromMessage, rollDamage} from "./damage.js";
+import {resolveResistance} from "./resistance.js";
+import {runAsGM} from "./socket.js";
 
 const GM_ACTIONS = new Set(["gm-apply"]);
 
-function setButton(html, action, { disabled, label } = {}) {
+function setButton(html, action, {disabled, label} = {}) {
     const btn = html.find(`[data-mmg-action="${action}"]`);
     if (!btn.length) return;
     if (disabled !== undefined) btn.prop("disabled", disabled).toggleClass("disabled", disabled);
@@ -19,11 +19,14 @@ function applyState(html, flags) {
     const cfg = GRENADE_TYPES[flags.variety];
 
     if (flags.kind === "gm" && state.applied) {
-        setButton(html, "gm-apply", { disabled: true, label: "✓ Applied" });
+        setButton(html, "gm-apply", {disabled: true, label: "✓ Applied"});
     }
     if (flags.kind === "throw") {
-        if (state.detonated) setButton(html, "activate-special", { disabled: true, label: "✓ Effect Activated" });
-        if (cfg?.mode === "smoke" && state.smokeActive) setButton(html, "activate-smoke", { disabled: true, label: "✓ Smoke Active" });
+        if (state.detonated) setButton(html, "activate-special", {disabled: true, label: "✓ Effect Activated"});
+        if (cfg?.mode === "smoke" && state.smokeActive) setButton(html, "activate-smoke", {
+            disabled: true,
+            label: "✓ Smoke Active"
+        });
         const showClear = (cfg?.mode === "smoke" && state.smokeActive) || (cfg?.mode === "special" && state.detonated && !state.smokeCleared);
         html.find(".mmg-when-active").toggleClass("mmg-hide", !showClear);
     }
@@ -38,6 +41,8 @@ function handleLegacyCard(message, html, flags) {
 }
 
 export function onRenderChatMessage(message, html) {
+    // V13's renderChatMessageHTML hook supplies an HTMLElement.
+    if (!html?.jquery) html = $(html);
     const flags = getFlags(message);
     if (!flags.kind) {
         if (flags.isGrenadeCard || flags.isGMDamageCard || flags.isGMResistanceCard || flags.gmOnlyCard) handleLegacyCard(message, html, flags);

@@ -1,25 +1,25 @@
-import { MODULE_ID } from "./constants.js";
-import { getSpecialConfigs } from "./settings.js";
-import { resolveTargets, deleteTemplates, templatesForMessage } from "./targets.js";
-import { playDetonation, createSmokeTiles, deleteModuleTiles } from "./effects.js";
-import { applySystemDamage } from "./damage.js";
-import { getFlags, resolveActor, resolveToken, diceImages, rollFaces, isDamageCritical, simpleCard, L } from "./utils.js";
-import { setCardState } from "./state.js";
-import { GrenadeSystem } from "./api.js";
+import {MODULE_ID} from "./constants.js";
+import {getSpecialConfigs} from "./settings.js";
+import {deleteTemplates, resolveTargets, templatesForMessage} from "./targets.js";
+import {createSmokeTiles, deleteModuleTiles, playDetonation} from "./effects.js";
+import {applySystemDamage} from "./damage.js";
+import {diceImages, getFlags, isDamageCritical, L, resolveActor, resolveToken, rollFaces, simpleCard} from "./utils.js";
+import {setCardState} from "./state.js";
+import {GrenadeSystem} from "./api.js";
 
 export async function activateSmoke(messageId) {
     const message = game.messages.get(messageId);
     const templates = templatesForMessage(messageId);
     if (!templates.length) return ui.notifications.warn("Place the blast template first.");
     const tiles = await createSmokeTiles(templates);
-    if (tiles.length) await setCardState(message, { smokeActive: true });
+    if (tiles.length) await setCardState(message, {smokeActive: true});
 }
 
 export async function clearEffects(messageId) {
     const message = game.messages.get(messageId);
     await deleteModuleTiles(messageId);
     await deleteTemplates(templatesForMessage(messageId));
-    await setCardState(message, { smokeActive: false, smokeCleared: true });
+    await setCardState(message, {smokeActive: false, smokeCleared: true});
 }
 
 async function shurikenGrenade(actor, tokens, grenadeName) {
@@ -29,7 +29,7 @@ async function shurikenGrenade(actor, tokens, grenadeName) {
         const isCritical = isDamageCritical(faces);
         const bonusDamage = isCritical ? 5 : 0;
         await roll.toMessage({
-            speaker: ChatMessage.getSpeaker({ actor }),
+            speaker: ChatMessage.getSpeaker({actor}),
             content: simpleCard({
                 title: `${grenadeName} → ${token.name}`,
                 subtitle: isCritical ? L("CPR.rolls.criticalDamage", "Critical Damage") : L("CPR.global.generic.damage", "Damage"),
@@ -38,7 +38,7 @@ async function shurikenGrenade(actor, tokens, grenadeName) {
                        <div class="d6-data-div">${isCritical ? `<div class="text-normal text-semi">${L("CPR.rolls.criticalDamage", "Critical Damage")}: ${bonusDamage}</div>` : ""}</div></div>`
             })
         });
-        await applySystemDamage(token.actor, { damage: roll.total, bonusDamage, ablation: 1, ammoVariety: "grenade" });
+        await applySystemDamage(token.actor, {damage: roll.total, bonusDamage, ablation: 1, ammoVariety: "grenade"});
     }
 }
 
@@ -50,7 +50,7 @@ export async function activateSpecial(messageId) {
     const config = getSpecialConfigs()[grenadeName] ?? null;
     const actor = resolveActor(f);
     const token = resolveToken(f, actor);
-    const { templates, tokens: targets } = resolveTargets(messageId);
+    const {templates, tokens: targets} = resolveTargets(messageId);
     const removeTemplate = !config || config.deleteTemplate !== false;
 
     try {
@@ -71,7 +71,7 @@ export async function activateSpecial(messageId) {
                 return;
             }
             await playDetonation(templates, "explosion");
-            await macro.execute({ grenadeName, actor, token, targets, templates });
+            await macro.execute({grenadeName, actor, token, targets, templates});
         }
     } catch (err) {
         console.error(`${MODULE_ID} | Special grenade "${grenadeName}" failed`, err);
@@ -80,5 +80,5 @@ export async function activateSpecial(messageId) {
     }
 
     if (removeTemplate) await deleteTemplates(templates);
-    await setCardState(message, { detonated: true });
+    await setCardState(message, {detonated: true});
 }

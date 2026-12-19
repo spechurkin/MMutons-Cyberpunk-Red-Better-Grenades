@@ -1,7 +1,7 @@
-import { TEMPLATES } from "../constants.js";
-import { getSpecialConfigs, setSetting } from "../settings.js";
+import {TEMPLATES} from "../constants.js";
+import {getSpecialConfigs, setSetting} from "../settings.js";
 
-const BLANK = { name: "New Grenade", color: "#FF69B4", deleteTemplate: true, tileScale: 1, code: "" };
+const BLANK = {name: "New Grenade", color: "#FF69B4", deleteTemplate: true, tileScale: 1, code: ""};
 
 export class SpecialGrenadeCodeApplication extends FormApplication {
     static get defaultOptions() {
@@ -30,8 +30,14 @@ export class SpecialGrenadeCodeApplication extends FormApplication {
             grenades,
             blank: BLANK,
             builtInGrenades: [
-                { name: "Shuriken Grenade", description: "Rolls 3d6 damage separately for each target (any special grenade with \"Shuriken\" in its name)." },
-                { name: "EMP and Flashbang", description: "Special grenades named EMP or Flashbang use the standard EMP / Flashbang rules, including the resistance check." }
+                {
+                    name: "Shuriken Grenade",
+                    description: "Rolls 3d6 damage separately for each target (any special grenade with \"Shuriken\" in its name)."
+                },
+                {
+                    name: "EMP and Flashbang",
+                    description: "Special grenades named EMP or Flashbang use the standard EMP / Flashbang rules, including the resistance check."
+                }
             ]
         };
     }
@@ -46,7 +52,7 @@ export class SpecialGrenadeCodeApplication extends FormApplication {
             list.append(entry);
             this._bindEntry(entry);
             entry.find(".grenade-name").trigger("focus").trigger("select");
-            this.setPosition({ height: "auto" });
+            this.setPosition({height: "auto"});
         });
 
         list.find(".grenade-entry").each((i, el) => this._bindEntry($(el)));
@@ -60,11 +66,11 @@ export class SpecialGrenadeCodeApplication extends FormApplication {
 
     _bindEntry(entry) {
         entry.find(".expand-btn").on("click", () => {
-            entry.find(".grenade-code-section").slideToggle(200, () => this.setPosition({ height: "auto" }));
+            entry.find(".grenade-code-section").slideToggle(200, () => this.setPosition({height: "auto"}));
         });
         entry.find(".delete-grenade-btn").on("click", () => {
             entry.remove();
-            this.setPosition({ height: "auto" });
+            this.setPosition({height: "auto"});
         });
     }
 
@@ -85,5 +91,6 @@ export class SpecialGrenadeCodeApplication extends FormApplication {
         ui.notifications.info("Special grenade configuration saved.");
     }
 
-    async _updateObject() {}
+    async _updateObject() {
+    }
 }

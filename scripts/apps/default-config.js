@@ -1,6 +1,6 @@
-import { GRENADE_TYPES, NUMBER_EFFECT_KEYS, TEMPLATES } from "../constants.js";
-import { getColors, getEffects, setSetting } from "../settings.js";
-import { typeLabel } from "../utils.js";
+import {GRENADE_TYPES, NUMBER_EFFECT_KEYS, TEMPLATES} from "../constants.js";
+import {getColors, getEffects, setSetting} from "../settings.js";
+import {typeLabel} from "../utils.js";
 
 export class DefaultGrenadeConfigApplication extends FormApplication {
     static get defaultOptions() {
@@ -13,14 +13,18 @@ export class DefaultGrenadeConfigApplication extends FormApplication {
             height: "auto",
             closeOnSubmit: true,
             resizable: true,
-            tabs: [{ navSelector: "nav.mmg-config-tabs", contentSelector: "section.mmg-config-content", initial: "colors" }]
+            tabs: [{
+                navSelector: "nav.mmg-config-tabs",
+                contentSelector: "section.mmg-config-content",
+                initial: "colors"
+            }]
         });
     }
 
     getData() {
         const colors = getColors();
         return {
-            colorList: Object.keys(GRENADE_TYPES).map((key) => ({ key, label: typeLabel(key), value: colors[key] })),
+            colorList: Object.keys(GRENADE_TYPES).map((key) => ({key, label: typeLabel(key), value: colors[key]})),
             effects: getEffects()
         };
     }
@@ -31,7 +35,7 @@ export class DefaultGrenadeConfigApplication extends FormApplication {
         for (const [key, value] of Object.entries(data.effects ?? {})) {
             effects[key] = NUMBER_EFFECT_KEYS.has(key) ? (parseFloat(value) || 0) : (value ?? "");
         }
-        await setSetting("templateColors", { ...getColors(), ...(data.colors ?? {}) });
+        await setSetting("templateColors", {...getColors(), ...(data.colors ?? {})});
         await setSetting("effects", effects);
     }
 }

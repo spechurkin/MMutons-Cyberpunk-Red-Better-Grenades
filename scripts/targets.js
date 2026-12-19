@@ -1,4 +1,4 @@
-import { MODULE_ID } from "./constants.js";
+import {MODULE_ID} from "./constants.js";
 
 export function isGrenadeTemplate(t) {
     return !!t.flags?.[MODULE_ID]?.isGrenadeTemplate;
@@ -34,11 +34,43 @@ export function getTokensInTemplate(template) {
     return getTokensInTemplates([template]);
 }
 
+// Target changes must be made by the owning client so Foundry broadcasts them
+// as that user's targets, rather than as the GM's targets.
+export function syncTemplateTargets(template, position = template) {
+    if (!isGrenadeTemplate(template) || template.flags[MODULE_ID].targetUserId !== game.user.id) return;
+    const area = {x: position.x, y: position.y, width: template.width, object: template.object};
+    const ids = getTokensInTemplate(area).map((token) => token.id);
+    if (typeof canvas.tokens.setTargets === "function") {
+        canvas.tokens.setTargets(ids, {mode: "replace"});
+    } else {
+        game.user.updateTokenTargets(ids);
+    }
+}
+
+export function onRefreshGrenadeTemplate(placeable) {
+    const doc = placeable.document;
+    const original = placeable._original?.document;
+    if (!original) return;
+    if (!isGrenadeTemplate(original) || !original.id || !canvas.scene) return;
+    const position = {x: doc.x, y: doc.y};
+    if (original.flags[MODULE_ID].targetUserId === game.user.id) {
+        syncTemplateTargets(original, position);
+    } else if (game.user.isGM) {
+        game.socket.emit(`module.${MODULE_ID}`, {
+            action: "previewTargets", sceneId: canvas.scene.id, templateId: original.id, ...position
+        });
+    }
+}
+
+export function onUpdateGrenadeTemplate(template) {
+    syncTemplateTargets(template);
+}
+
 export function resolveTargets(messageId) {
     const templates = templatesForMessage(messageId);
-    if (templates.length) return { templates, tokens: getTokensInTemplates(templates), fallback: false };
+    if (templates.length) return {templates, tokens: getTokensInTemplates(templates), fallback: false};
     const tokens = (canvas.tokens?.controlled ?? []).filter((t) => t.actor);
-    return { templates: [], tokens, fallback: true };
+    return {templates: [], tokens, fallback: true};
 }
 
 export async function deleteTemplates(templates) {
@@ -54,5 +86,5 @@ export async function deleteTemplates(templates) {
 
 export function templateCenter(templateDoc) {
     const size = templateDoc.width * canvas.grid.size / canvas.scene.grid.distance;
-    return { x: templateDoc.x + size / 2, y: templateDoc.y + size / 2 };
+    return {x: templateDoc.x + size / 2, y: templateDoc.y + size / 2};
 }

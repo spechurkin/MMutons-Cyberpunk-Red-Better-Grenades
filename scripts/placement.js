@@ -1,8 +1,8 @@
-import { MODULE_ID, GRENADE_TYPES, lookupDV, maxRange, SKILL_STATS } from "./constants.js";
-import { getSetting } from "./settings.js";
-import { templatesForMessage, deleteTemplates } from "./targets.js";
-import { getFlags, resolveActor, resolveToken, postCard, L, skillLabel } from "./utils.js";
-import { rollCPRd10 } from "./resistance.js";
+import {GRENADE_TYPES, lookupDV, maxRange, MODULE_ID, SKILL_STATS} from "./constants.js";
+import {getSetting} from "./settings.js";
+import {deleteTemplates, syncTemplateTargets, templatesForMessage} from "./targets.js";
+import {getFlags, L, postCard, resolveActor, resolveToken, skillLabel} from "./utils.js";
+import {rollCPRd10} from "./resistance.js";
 
 const BLAST_SQUARES = 5;
 
@@ -16,12 +16,12 @@ function measure(from, to) {
     }
 }
 
-async function pickBlastLocation(templateData, { origin, dvTable }) {
+async function pickBlastLocation(templateData, {origin, dvTable}) {
     const side = BLAST_SQUARES * canvas.grid.size;
     const half = side / 2;
     const limit = maxRange(dvTable);
 
-    const doc = new CONFIG.MeasuredTemplate.documentClass(templateData, { parent: canvas.scene });
+    const doc = new CONFIG.MeasuredTemplate.documentClass(templateData, {parent: canvas.scene});
     const preview = new CONFIG.MeasuredTemplate.objectClass(doc);
     await preview.draw();
 
@@ -35,14 +35,14 @@ async function pickBlastLocation(templateData, { origin, dvTable }) {
     canvas.templates.preview.addChild(preview);
     canvas.templates.preview.addChild(label);
 
-    let current = { x: doc.x, y: doc.y, distance: null, dv: null };
+    let current = {x: doc.x, y: doc.y, distance: null, dv: null};
 
     const update = (point) => {
-        const c = canvas.grid.getSnappedPoint(point, { mode: CONST.GRID_SNAPPING_MODES.CENTER });
+        const c = canvas.grid.getSnappedPoint(point, {mode: CONST.GRID_SNAPPING_MODES.CENTER});
         const distance = measure(origin, c);
         const dv = distance === null ? null : lookupDV(dvTable, distance);
-        current = { x: c.x - half, y: c.y - half, distance, dv };
-        doc.updateSource({ x: current.x, y: current.y });
+        current = {x: c.x - half, y: c.y - half, distance, dv};
+        doc.updateSource({x: current.x, y: current.y});
         preview.refresh();
         label.position.set(c.x, c.y - half - 6);
         if (distance === null) label.text = "No thrower token";
@@ -50,18 +50,21 @@ async function pickBlastLocation(templateData, { origin, dvTable }) {
         label.style.fill = dv === null && distance !== null ? 0xff4444 : 0xffffff;
     };
 
-    update({ x: doc.x + half, y: doc.y + half });
+    update({x: doc.x + half, y: doc.y + half});
 
     return new Promise((resolve) => {
         let lastMove = 0;
         const finish = (result, event) => {
-            try { if (event) canvas.templates._onDragLeftCancel?.(event); } catch (e) { }
+            try {
+                if (event) canvas.templates._onDragLeftCancel?.(event);
+            } catch (e) {
+            }
             canvas.stage.off("pointermove", onMove);
             canvas.stage.off("pointerdown", onDown);
             document.removeEventListener("keydown", onKey);
             canvas.templates.preview.removeChild(preview);
             canvas.templates.preview.removeChild(label);
-            preview.destroy({ children: true });
+            preview.destroy({children: true});
             label.destroy();
             initialLayer?.activate();
             resolve(result);
@@ -87,7 +90,10 @@ async function pickBlastLocation(templateData, { origin, dvTable }) {
             finish(current, event);
         };
         const onKey = (event) => {
-            if (event.key === "Escape") { event.preventDefault(); finish(null); }
+            if (event.key === "Escape") {
+                event.preventDefault();
+                finish(null);
+            }
         };
         canvas.stage.on("pointermove", onMove);
         canvas.stage.on("pointerdown", onDown);
@@ -97,6 +103,7 @@ async function pickBlastLocation(templateData, { origin, dvTable }) {
 }
 
 let cprChatModule;
+
 async function getCPRChat() {
     if (cprChatModule !== undefined) return cprChatModule;
     try {
@@ -115,14 +122,14 @@ async function rollThrowCheck(actor, flags, tokenId, distance, dv, event) {
     if (skill && CPRChat && typeof skill.createRoll === "function") {
         try {
             const cprRoll = skill.createRoll("skill", actor);
-            const keepRolling = await cprRoll.handleRollDialog(event ?? { type: "click" }, actor, skill);
+            const keepRolling = await cprRoll.handleRollDialog(event ?? {type: "click"}, actor, skill);
             if (!keepRolling) return;
             await cprRoll.roll();
             if (Number.isInteger(cprRoll.luck) && cprRoll.luck > 0 && actor.isOwner) {
                 const luck = actor.system.stats.luck.value;
-                await actor.update({ "system.stats.luck.value": Math.max(0, luck - cprRoll.luck) });
+                await actor.update({"system.stats.luck.value": Math.max(0, luck - cprRoll.luck)});
             }
-            cprRoll.entityData = { actor: actor.id, token: tokenId };
+            cprRoll.entityData = {actor: actor.id, token: tokenId};
             await CPRChat.RenderRollCard(cprRoll);
             total = cprRoll.resultTotal;
         } catch (err) {
@@ -135,8 +142,12 @@ async function rollThrowCheck(actor, flags, tokenId, distance, dv, event) {
         const base = Number(actor.system?.stats?.[statKey]?.value ?? 0) + Number(skill?.system?.level ?? 0);
         const d10 = await rollCPRd10();
         total = base + d10.value;
-        await postCard({ title: skillLabel(flags.skillName), subtitle: L("CPR.global.generic.skill", "Skill"), body: `<div class="text-normal grenade-result-text">${base} + d10 (${d10.label}) = <span class="text-semi">${total}</span></div>` },
-            { speaker: ChatMessage.getSpeaker({ actor }) });
+        await postCard({
+                title: skillLabel(flags.skillName),
+                subtitle: L("CPR.global.generic.skill", "Skill"),
+                body: `<div class="text-normal grenade-result-text">${base} + d10 (${d10.label}) = <span class="text-semi">${total}</span></div>`
+            },
+            {speaker: ChatMessage.getSpeaker({actor})});
     }
 
     const hit = total > dv;
@@ -146,7 +157,7 @@ async function rollThrowCheck(actor, flags, tokenId, distance, dv, event) {
         body: hit
             ? `<div class="text-normal grenade-result-text"><span class="roll-success text-semi">On target!</span></div>`
             : `<div class="text-normal grenade-result-text"><span class="roll-failure text-semi">Missed!</span><br>The GM decides where it lands. Move the template before it goes off.</div>`
-    }, { speaker: ChatMessage.getSpeaker({ actor }) });
+    }, {speaker: ChatMessage.getSpeaker({actor})});
 }
 
 export async function placeTemplateForMessage(message, event) {
@@ -172,21 +183,35 @@ export async function placeTemplateForMessage(message, event) {
         borderColor: cfg.borderColor ?? "#000000",
         fillColor: f.color || cfg.color,
         flags: {
-            [MODULE_ID]: { isGrenadeTemplate: true, messageId: message.id, grenadeName: f.grenadeName, variety: f.variety }
+            [MODULE_ID]: {
+                isGrenadeTemplate: true,
+                targetUserId: game.user.id,
+                messageId: message.id,
+                grenadeName: f.grenadeName,
+                variety: f.variety
+            }
         }
     };
 
-    const picked = await pickBlastLocation(templateData, { origin: thrower?.center ?? null, dvTable: f.dvTable });
+    const picked = await pickBlastLocation(templateData, {origin: thrower?.center ?? null, dvTable: f.dvTable});
     if (!picked) return;
 
     await deleteTemplates(templatesForMessage(message.id));
     templateData.x = picked.x;
     templateData.y = picked.y;
+    let template;
     try {
-        await canvas.scene.createEmbeddedDocuments("MeasuredTemplate", [templateData]);
+        [template] = await canvas.scene.createEmbeddedDocuments("MeasuredTemplate", [templateData]);
     } catch (err) {
         console.error(`${MODULE_ID} | Failed to place template`, err);
         return ui.notifications.error("Failed to place blast template");
+    }
+
+    try {
+        if (template) syncTemplateTargets(template);
+    } catch (err) {
+        console.error(`${MODULE_ID} | Failed to update targets`, err);
+        ui.notifications.warn("Blast template placed, but targets could not be updated.");
     }
 
     if (getSetting("rollThrowCheck") && thrower && picked.dv !== null) {

@@ -1,13 +1,26 @@
-import { MODULE_ID, GRENADE_TYPES } from "./constants.js";
-import { getJB2APaths, getColors } from "./settings.js";
-import { getTokensInTemplate, getTokensInTemplates, allGrenadeTemplates, deleteTemplates, templatesForMessage } from "./targets.js";
+import {GRENADE_TYPES, MODULE_ID} from "./constants.js";
+import {getColors, getJB2APaths} from "./settings.js";
 import {
-    createScaledTile, createSmokeTiles, playDetonation, playTokenEffect, findItemByName, findStatusEffectId,
-    setStatus, applyInjury, getEMPableItems
+    allGrenadeTemplates,
+    deleteTemplates,
+    getTokensInTemplate,
+    getTokensInTemplates,
+    templatesForMessage
+} from "./targets.js";
+import {
+    applyInjury,
+    createScaledTile,
+    createSmokeTiles,
+    findItemByName,
+    findStatusEffectId,
+    getEMPableItems,
+    playDetonation,
+    playTokenEffect,
+    setStatus
 } from "./effects.js";
-import { applySystemDamage } from "./damage.js";
-import { throwGrenade, fireFromLauncher } from "./throw.js";
-import { fileExists, firstExistingFile } from "./utils.js";
+import {applySystemDamage} from "./damage.js";
+import {fireFromLauncher, throwGrenade} from "./throw.js";
+import {fileExists, firstExistingFile} from "./utils.js";
 
 export const GrenadeSystem = {
     MODULE_ID,
@@ -23,10 +36,14 @@ export const GrenadeSystem = {
 
     applySystemDamage,
     applyCPRDamage: (actor, damage, source, ablationValue = 1, variety = "basic") =>
-        applySystemDamage(actor, { damage, ablation: variety === "rubber" ? 0 : ablationValue, lethal: variety !== "rubber" }),
+        applySystemDamage(actor, {
+            damage,
+            ablation: variety === "rubber" ? 0 : ablationValue,
+            lethal: variety !== "rubber"
+        }),
     applyDirectDamage: async (actor, damage) => {
         const hp = actor.system.derivedStats?.hp?.value ?? 0;
-        await actor.update({ "system.derivedStats.hp.value": Math.max(0, hp - damage) });
+        await actor.update({"system.derivedStats.hp.value": Math.max(0, hp - damage)});
     },
 
     createScaledTile,

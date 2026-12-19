@@ -1,15 +1,22 @@
-import { MODULE_ID, GRENADE_TYPES, TEMPLATES, SKILL_STATS, FAIL_TEXT } from "./constants.js";
-import { resolveTargets, deleteTemplates } from "./targets.js";
-import { playDetonation, applyFailEffect, hasCybereyes, hasAntiDazzle, hasLevelDamper, getEMPableItems } from "./effects.js";
-import { getFlags, isPlayerOwned, statLabel, skillLabel } from "./utils.js";
-import { setCardState } from "./state.js";
+import {FAIL_TEXT, GRENADE_TYPES, MODULE_ID, SKILL_STATS, TEMPLATES} from "./constants.js";
+import {deleteTemplates, resolveTargets} from "./targets.js";
+import {
+    applyFailEffect,
+    getEMPableItems,
+    hasAntiDazzle,
+    hasCybereyes,
+    hasLevelDamper,
+    playDetonation
+} from "./effects.js";
+import {getFlags, isPlayerOwned, skillLabel, statLabel} from "./utils.js";
+import {setCardState} from "./state.js";
 
 export function checkBase(actor, skillName) {
     const skill = actor.items.find((i) => i.type === "skill" && i.name === skillName);
     const statKey = skill?.system?.stat || SKILL_STATS[skillName] || "will";
     const stat = Number(actor.system?.stats?.[statKey]?.value ?? 0);
     const level = Number(skill?.system?.level ?? 0);
-    return { statKey, stat, level, base: stat + level };
+    return {statKey, stat, level, base: stat + level};
 }
 
 export async function rollCPRd10() {
@@ -18,7 +25,7 @@ export async function rollCPRd10() {
     if (first === 10 || first === 1) crit = (await new Roll("1d10").evaluate()).total;
     const value = first === 10 ? first + crit : first === 1 ? first - crit : first;
     const label = first === 10 ? `10+${crit}` : first === 1 ? `1−${crit}` : `${first}`;
-    return { value, label, first };
+    return {value, label, first};
 }
 
 export class ResistanceApp extends Application {
@@ -68,7 +75,9 @@ export class ResistanceApp extends Application {
             const box = ev.currentTarget;
             if (!box.checked) return;
             const row = box.closest(".mmg-target-row");
-            row.querySelectorAll(".mmg-decision").forEach((other) => { if (other !== box) other.checked = false; });
+            row.querySelectorAll(".mmg-decision").forEach((other) => {
+                if (other !== box) other.checked = false;
+            });
             row.classList.remove("mmg-undecided");
         });
 
@@ -105,7 +114,9 @@ export class ResistanceApp extends Application {
     }
 
     _setDecision(row, which) {
-        row.querySelectorAll(".mmg-decision").forEach((b) => { b.checked = b.value === which; });
+        row.querySelectorAll(".mmg-decision").forEach((b) => {
+            b.checked = b.value === which;
+        });
         row.classList.remove("mmg-undecided");
     }
 
@@ -115,7 +126,7 @@ export class ResistanceApp extends Application {
         const d10 = await rollCPRd10();
         const total = target.base + d10.value;
         const passed = total > this.data.dv;
-        this.rolls[target.tokenId] = { total, detail: `${target.base} + ${d10.label}` };
+        this.rolls[target.tokenId] = {total, detail: `${target.base} + ${d10.label}`};
         const out = row.querySelector(".mmg-roll-result");
         out.textContent = `${total}`;
         out.title = `${target.baseLabel} + d10 (${d10.label}) = ${total} vs DV ${this.data.dv}`;
@@ -130,7 +141,10 @@ export class ResistanceApp extends Application {
         html[0].querySelectorAll(".mmg-target-row[data-token-id]").forEach((row) => {
             const d = this._decisionFor(row);
             decisions[row.dataset.tokenId] = d;
-            if (!d) { undecided++; row.classList.add("mmg-undecided"); }
+            if (!d) {
+                undecided++;
+                row.classList.add("mmg-undecided");
+            }
         });
         if (undecided) {
             const ok = await Dialog.confirm({
@@ -141,7 +155,7 @@ export class ResistanceApp extends Application {
         }
         const resolve = this._resolve;
         this._resolve = null;
-        resolve?.({ decisions, rolls: this.rolls });
+        resolve?.({decisions, rolls: this.rolls});
         await super.close();
     }
 
@@ -156,19 +170,19 @@ export class ResistanceApp extends Application {
 }
 
 function targetNote(actor, onFail, variety) {
-    if (variety === "teargas" && hasCybereyes(actor)) return { note: "Cybereyes: immune", preset: "pass" };
-    if (variety === "teargas" && hasAntiDazzle(actor)) return { note: "Has Anti-Dazzle", preset: null };
+    if (variety === "teargas" && hasCybereyes(actor)) return {note: "Cybereyes: immune", preset: "pass"};
+    if (variety === "teargas" && hasAntiDazzle(actor)) return {note: "Has Anti-Dazzle", preset: null};
     if (onFail === "flashbang") {
         const notes = [];
         if (hasAntiDazzle(actor)) notes.push("Anti-Dazzle");
         if (hasLevelDamper(actor)) notes.push("Level Damper");
-        return { note: notes.length ? `Has ${notes.join(" + ")}` : "", preset: null };
+        return {note: notes.length ? `Has ${notes.join(" + ")}` : "", preset: null};
     }
     if (onFail === "emp") {
         const n = getEMPableItems(actor).length;
-        return { note: n ? `${n} EMP-able item(s)` : "No EMP-able electronics", preset: null };
+        return {note: n ? `${n} EMP-able item(s)` : "No EMP-able electronics", preset: null};
     }
-    return { note: "", preset: null };
+    return {note: "", preset: null};
 }
 
 export async function resolveResistance(message) {
@@ -181,7 +195,12 @@ export async function resolveResistance(message) {
     const cfg = GRENADE_TYPES[variety];
     if (!cfg?.resist) return;
 
-    const { templates, tokens, fallback } = resolveTargets(sourceId);
+    const {templates, tokens, fallback} = resolveTargets(sourceId);
+    if (!tokens.length && templates.length) {
+        await deleteTemplates(templates);
+        await setCardState(message, {applied: true, detonated: true});
+        return;
+    }
     if (fallback) ui.notifications.warn("No blast template found, using your selected tokens.");
     if (!tokens.length) return ui.notifications.warn("No tokens in the blast area (or selected).");
 
@@ -189,7 +208,7 @@ export async function resolveResistance(message) {
     const targets = tokens.map((token) => {
         const actor = token.actor;
         const b = checkBase(actor, cfg.resist.skill);
-        const { note, preset } = targetNote(actor, cfg.onFail, variety);
+        const {note, preset} = targetNote(actor, cfg.onFail, variety);
         const isPC = isPlayerOwned(actor);
         return {
             tokenId: token.id,
@@ -223,13 +242,13 @@ export async function resolveResistance(message) {
         const roll = result.rolls[t.tokenId];
         let effect = "";
         if (decision === "fail" && token?.actor) {
-            effect = await applyFailEffect(token.actor, token, cfg.onFail, { damage });
+            effect = await applyFailEffect(token.actor, token, cfg.onFail, {damage});
         } else if (decision === "pass") {
             effect = "No effect";
         } else {
             effect = "Skipped";
         }
-        rows.push({ ...t, decision, roll: roll?.total ?? "", rollDetail: roll?.detail ?? "", effect });
+        rows.push({...t, decision, roll: roll?.total ?? "", rollDetail: roll?.detail ?? "", effect});
     }
 
     const content = await renderTemplate(TEMPLATES.resistanceSummary, {
@@ -237,8 +256,12 @@ export async function resolveResistance(message) {
         subtitle: `DV ${cfg.resist.dv} ${skillLabel(cfg.resist.skill)}`,
         rows
     });
-    await ChatMessage.create({ speaker: { alias: skillLabel(cfg.resist.skill) }, content, flags: { [MODULE_ID]: { kind: "summary" } } });
+    await ChatMessage.create({
+        speaker: {alias: skillLabel(cfg.resist.skill)},
+        content,
+        flags: {[MODULE_ID]: {kind: "summary"}}
+    });
 
     await deleteTemplates(templates);
-    await setCardState(message, { applied: true, detonated: true });
+    await setCardState(message, {applied: true, detonated: true});
 }
