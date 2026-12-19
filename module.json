@@ -2,12 +2,16 @@
   "id": "mmutons-cyberpunk-red-upgraded-grenades",
   "title": "MMuton's CPR Better Grenades",
   "description": "Enhanced grenade system for Cyberpunk RED.",
-  "authors": [{ "name": "MMuton" }],
-  "version": "1.2",
+  "version": "[version]",
+  "authors": [
+    {
+      "name": "MMuton"
+    }
+  ],
   "compatibility": {
     "minimum": "12",
-    "verified": "12.343",
-    "maximum": "12"
+    "verified": "13.351",
+    "maximum": "13"
   },
   "relationships": {
     "systems": [
@@ -15,7 +19,8 @@
         "id": "cyberpunk-red-core",
         "type": "system",
         "compatibility": {
-          "minimum": "v0.92.0"
+          "minimum": "v0.92",
+          "verified": "0.93"
         }
       }
     ],
@@ -47,8 +52,8 @@
     "styles/grenades.css"
   ],
   "socket": true,
-  "url": "https://github.com/MMuton/MMutons-Cyberpunk-Red-Better-Grenades",
-  "manifest": "https://raw.githubusercontent.com/MMuton/MMutons-Cyberpunk-Red-Better-Grenades/main/module.json",
-  "download": "https://github.com/MMuton/MMutons-Cyberpunk-Red-Better-Grenades/archive/refs/heads/main.zip",
+  "url": "https://github.com/spechurkin/MMutons-Cyberpunk-Red-Better-Grenades",
+  "manifest": "https://github.com/spechurkin/MMutons-Cyberpunk-Red-Better-Grenades/releases/latest/download/module.json",
+  "download": "https://github.com/spechurkin/MMutons-Cyberpunk-Red-Better-Grenades/releases/download/[version]/mmutons-cyberpunk-red-upgraded-grenades.zip",
   "changelog": "https://raw.githubusercontent.com/MMuton/MMutons-Cyberpunk-Red-Better-Grenades/main/CHANGELOG.md"
 }
