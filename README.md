@@ -1,8 +1,8 @@
-<p align="center">
-  <img src = "https://i.imgur.com/5MolcAq.png" width=700>
+<p style="text-align: center;">
+  <img src="https://i.imgur.com/5MolcAq.png" width=700 alt="">
 </p>
-<h1 align="center"> Cyberpunk RED: Better Grenades </h1> <br>
-<p align="center">
+<h1 style="text-align: center;"> Cyberpunk RED: Better Grenades </h1> <br>
+<p style="text-align: center;">
   An improved grenade system module for Cyberpunk RED, made by MMuton.
 </p>
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
@@ -48,19 +48,19 @@ This module has been created to streamline and automate grenade throwing in the 
   actor, and the `GrenadeSystem` API. Custom code always runs on the GM's client. Includes the Rave Grenade from "The 12
   Days of Cutiemas" DLC as a built-in example.
 
-<h1 align="center"> Easy & Automated Grenade Throwing With 5x5 Template Creation  </h1>
-<p align="center">
-  <img src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExenIwbzVvN2p6MXk0Ym8zM20zeGxpbXFxbThydjcwamhodGMybm12MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Php8prfD0vvtrPJLBP/giphy.gif" width=700>
+<h1 style="text-align: center;"> Easy & Automated Grenade Throwing With 5x5 Template Creation  </h1>
+<p style="text-align: center;">
+  <img src = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExenIwbzVvN2p6MXk0Ym8zM20zeGxpbXFxbThydjcwamhodGMybm12MCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Php8prfD0vvtrPJLBP/giphy.gif" width=700 alt="">
 </p>
 
-<h1 align="center"> Automated Damage & Effect Application To Tokens In The Template (With Resistance Checks Where Needed) </h1>
-<p align="center">
-  <img src = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTRjdzRobGZzc3BkMXo0YjV6ZzZhZ3JmaTJodWhrcW5pODk5ejd1ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/udwlYVnMdpR8OBnucf/giphy.gif" width=700>
+<h1 style="text-align: center;"> Automated Damage & Effect Application To Tokens In The Template (With Resistance Checks Where Needed) </h1>
+<p style="text-align: center;">
+  <img src = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTRjdzRobGZzc3BkMXo0YjV6ZzZhZ3JmaTJodWhrcW5pODk5ejd1ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/udwlYVnMdpR8OBnucf/giphy.gif" width=700 alt="">
 </p>
 
-<h1 align="center"> Extensive Settings & Customization </h1>
-<p align="center">
-  <img src="https://i.imgur.com/hC0X7oH.png" width=700>
+<h1 style="text-align: center;"> Extensive Settings & Customization </h1>
+<p style="text-align: center;">
+  <img src="https://i.imgur.com/hC0X7oH.png" width=700 alt="">
 </p>
 
 ## Known Issues
